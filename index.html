@@ -107,13 +107,14 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
 .dcard{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(92,20,40,.07)}
 .dcard img{aspect-ratio:4/4.3;object-fit:cover;width:100%}.dcard div{padding:22px 22px 26px}.dcard p{color:var(--soft);margin:8px 0 0;font-size:15px}
 .dcard h3{color:var(--acc)}
-.levels{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.levels span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;background:var(--alt);font-weight:500}
+.levels{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}@media(max-width:600px){#cours{padding-top:44px}#cours .lead{display:none}.disc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.disc::-webkit-scrollbar{display:none}.dcard{flex:0 0 76%;scroll-snap-align:start;position:relative;border-radius:22px}.dcard img{aspect-ratio:3/4}.dcard div{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(58,12,25,.92) 45%);color:#fff}.dcard h3{color:#fff;font-size:20px}.dcard p{color:#f0cdd6;font-size:13.5px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.levels{margin-top:18px}.swipe{display:block!important}}.swipe{display:none;font-size:13px;color:var(--soft);margin-top:10px}.levels span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;background:var(--alt);font-weight:500}
 </style>
 <section class="band" id="cours"><div class="wrap">
   <div class="kick">Les cours</div>
   <h2>Trois styles, une même exigence</h2>
   <p class="lead" style="margin-top:16px">Une pédagogie issue de 16 années de danse, de Kourou à l'École Nationale de Danse de Marseille : technique solide, écoute de la musique et plaisir d'être en scène.</p>
   <div class="disc" id="disc"></div>
+  <p class="swipe">Faites glisser pour voir les trois cours →</p>
   <div class="levels" aria-label="Niveaux"><span>Éveil 4 à 6 ans</span><span>Enfants 7 à 11 ans</span><span>Ados 12 à 17 ans</span><span>Adultes</span><span>Débutant à avancé</span></div>
 </div></section>
 
