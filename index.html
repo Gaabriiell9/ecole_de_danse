@@ -35,24 +35,14 @@ img{display:block;max-width:100%}.band{padding:clamp(56px,8vw,110px) max(5vw,20p
 </head>
 <body>
 <style>
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#f3f3ee 0%,#e7e5de 55%,#d2cec6 100%);transition:opacity .7s ease,visibility .7s}
-#intro.done{opacity:0;visibility:hidden}
-#intro video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.78vh);max-width:none;height:auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
-@media(orientation:portrait){#intro video{width:250vw}}
-#intro button{position:absolute;right:16px;bottom:max(16px,env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border:1px solid rgba(92,20,40,.25);border-radius:999px;background:rgba(255,255,255,.6);color:#5c1428;font:500 14px Montserrat,sans-serif;cursor:pointer}
-html.lock,html.lock body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;animation:introOut .5s ease .9s forwards}
+#intro img{width:min(46vw,220px);height:auto;opacity:0;transform:scale(.92);animation:introIn .5s ease .05s forwards}
+@keyframes introIn{to{opacity:1;transform:none}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
-<div id="intro" aria-hidden="true"><video src="img/intro.mp4" poster="img/intro-poster.jpg" muted playsinline autoplay preload="auto"></video><button type="button">Passer</button></div>
-<script>
-{const I=document.getElementById('intro'),V=I.querySelector('video');let gone=false;
-const end=()=>{if(gone)return;gone=true;I.classList.add('done');document.documentElement.classList.remove('lock');setTimeout(()=>I.remove(),800)};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){I.remove()}else{
-document.documentElement.classList.add('lock');
-V.addEventListener('ended',()=>setTimeout(end,250));
-I.addEventListener('click',end);
-setTimeout(end,5000);
-const p=V.play();if(p&&p.catch)p.catch(()=>setTimeout(end,800));}}
-</script>
+<div id="intro" aria-hidden="true"><img src="img/lockup.png" alt=""></div>
+<script>setTimeout(()=>{const i=document.getElementById('intro');if(i)i.remove()},1500)</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c33a5d"/><stop offset=".5" stop-color="#a3264a"/><stop offset="1" stop-color="#5c1428"/></linearGradient></defs></svg>
 
 <style>
