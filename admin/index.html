@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espace école · L'Académie de Danse Grâce</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a0c19">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de travail calme et clair, pour une seule personne.
+   IDEA: le registre des élèves d'une école de danse, tenu proprement.
+   PICTURE: les chiffres clés en tête, puis la liste des inscriptions à traiter.
+   COLOUR+TYPE: blanc, bordeaux pour l'en-tête, cramoisi pour les actions ; Montserrat.
+   LAYOUT: une colonne sur téléphone, liste + fiche à droite sur ordinateur. */
+:root{color-scheme:light;--crim:#a3264a;--crim2:#c33a5d;--wine:#5c1428;--deep:#3a0c19;--bg:#f7f2f4;--card:#fff;--ink:#2a0a13;--soft:#6d4a54;--line:#ecdde1;--ok:#1f8a55;--warn:#b7791f;--grey:#7b6b70}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--crim);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.light{background:#fff;color:var(--crim);border:1.5px solid var(--line)}.btn.danger{background:#fff;color:#c62828;border:1.5px solid #f3c9c9}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--crim2);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="supabase.js"></script>
+</head>
+<body>
+
+<style>
+.login{min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,var(--wine),var(--deep))}
+.lbox{width:100%;max-width:380px;background:#fff;border-radius:24px;padding:30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:center}
+.lbox img{width:96px;margin:0 auto 10px;display:block}
+.lbox h1{font-size:19px;margin:0 0 4px;text-transform:uppercase;color:var(--wine);line-height:1.2}
+.lbox p{color:var(--soft);margin:0 0 22px;font-size:14px}
+.fl{display:block;text-align:left;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:14px}
+.fl input,.fl select,.fl textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:var(--crim)}
+.lbox .btn{width:100%;min-height:50px;margin-top:6px}
+.msg{font-size:14px;min-height:1.3em;margin-top:12px;color:#c62828}
+</style>
+<section class="login" id="login" hidden>
+  <form class="lbox" id="lform">
+    <img src="logo.png" alt="">
+    <h1>L'Académie<br>de Danse Grâce</h1>
+    <p>Espace réservé à l'école</p>
+    <label class="fl">E-mail<input type="email" id="lemail" autocomplete="username" required></label>
+    <label class="fl">Mot de passe<input type="password" id="lpass" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="lbtn">Se connecter</button>
+    <div class="msg" id="lmsg" role="alert"></div>
+  </form>
+</section>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(160deg,var(--wine),var(--deep));color:#fff;padding:max(12px,env(safe-area-inset-top)) 20px 12px}
+.top .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top img{width:38px;filter:brightness(0) invert(1)}
+.top b{font-size:12px;line-height:1.25;text-transform:uppercase;flex:1}
+.top button{background:rgba(255,255,255,.12);border:0;color:#fff;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;font-weight:500;font-size:13px}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:700;color:var(--crim)}.stat span{font-size:12.5px;color:var(--soft)}
+.stat.on{border-color:var(--crim);box-shadow:inset 0 0 0 1px var(--crim)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{flex:1 1 220px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:16px}
+.tools select{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+</style>
+<div id="app" hidden>
+<header class="top"><div class="in"><img src="logo.png" alt=""><b>L'Académie<br>de Danse Grâce</b><button id="refresh" title="Actualiser">Actualiser</button><button id="logout">Déconnexion</button></div></header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Rechercher un nom, un e-mail, un téléphone…">
+    <select id="fsuivi" aria-label="Filtrer par suivi"><option value="">Tout le suivi</option><option value="a_traiter">À traiter</option><option value="contactee">Contactée</option><option value="confirmee">Confirmée</option><option value="annulee">Annulée</option></select>
+    <button class="btn light" id="csv">Exporter (CSV)</button>
+  </div>
+
+<style>
+.layout{display:grid;gap:16px}
+@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 420px;align-items:start}}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;width:100%}
+.row:hover{border-color:#dcbcc5}.row.sel{border-color:var(--crim);box-shadow:inset 0 0 0 1px var(--crim)}
+.row .n{font-weight:600}.row .d{font-size:12.5px;color:var(--soft);white-space:nowrap;text-align:right}
+.row .s{grid-column:1/-1;font-size:13px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-a_traiter{background:#fdecef;color:var(--crim)}.t-contactee{background:#fff4e0;color:var(--warn)}.t-confirmee{background:#e5f5ec;color:var(--ok)}.t-annulee{background:#eee;color:var(--grey)}
+.t-cours{background:#eef0ff;color:#4a4fb0}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--soft)}
+.more{justify-self:center;margin-top:6px}
+</style>
+  <div class="layout">
+    <div><div class="list" id="list"></div></div>
+
+<style>
+.detail{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:84px;max-height:calc(100svh - 100px);overflow:auto}
+.detail h2{margin:0 0 4px;font-size:20px}.detail .sub{color:var(--soft);font-size:13px;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;font-size:14px;margin:0 0 16px}.kv dt{color:var(--soft);font-size:12.5px;font-weight:600}.kv dd{margin:0;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.acts .btn{min-height:40px;padding:0 14px;font-size:13.5px}
+.close{display:none}
+@media(max-width:999px){.detail{position:fixed;inset:0;z-index:40;border-radius:0;max-height:none;padding:max(16px,env(safe-area-inset-top)) 18px 30px}.close{display:inline-flex;margin-bottom:12px}}
+.saved{font-size:13px;color:var(--ok);margin-left:8px}
+</style>
+    <aside class="detail" id="detail" hidden></aside>
+  </div>
+</main>
+</div>
+
+<script>
+{
+const SB_URL='https://yvtosdwpkxuawpayzvpg.supabase.co';
+const SB_KEY='sb_publishable_-de9BpWefnR8ErOmDfs3BQ_61XEjr7R';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUIVI={a_traiter:'À traiter',contactee:'Contactée',confirmee:'Confirmée',annulee:'Annulée'};
+const ETAPES=['','L’élève','Contact','Le cours','Vérification'];
+let rows=[],view='validee',sel=null,limit=60;
+
+const age=v=>{if(!v)return null;const[y,m,d]=v.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a};
+const fdate=v=>v?new Date(v).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const name=r=>[r.prenom,r.nom].filter(Boolean).join(' ')||'Sans nom';
+
+/* Connexion */
+const showApp=on=>{$('#login').hidden=on;$('#app').hidden=!on};
+$('#lform').addEventListener('submit',async e=>{e.preventDefault();const b=$('#lbtn');b.disabled=true;$('#lmsg').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#lemail').value.trim(),password:$('#lpass').value});
+  b.disabled=false;if(error){$('#lmsg').textContent='E-mail ou mot de passe incorrect.';return}
+  $('#lpass').value='';start()});
+$('#logout').addEventListener('click',async()=>{await sb.auth.signOut();rows=[];showApp(false)});
+$('#refresh').addEventListener('click',()=>load());
+
+/* Données */
+async function load(){
+  const {data,error}=await sb.from('inscriptions').select('*').order('updated_at',{ascending:false}).limit(2000);
+  if(error){$('#list').innerHTML=`<div class="empty">Impossible de charger les inscriptions.</div>`;return}
+  rows=data||[];
+  if(!rows.length){const {data:adm}=await sb.rpc('is_admin');if(adm===false){$('#list').innerHTML=`<div class="empty">Ce compte n'a pas accès aux inscriptions.</div>`;renderStats();return}}
+  renderStats();render();if(sel)openD(sel)}
+
+function counts(){return{validee:rows.filter(r=>r.statut==='validee').length,a_traiter:rows.filter(r=>r.statut==='validee'&&r.suivi==='a_traiter').length,en_cours:rows.filter(r=>r.statut==='en_cours').length,confirmee:rows.filter(r=>r.suivi==='confirmee').length}}
+function renderStats(){const c=counts();
+  const S=[['a_traiter',c.a_traiter,'À traiter'],['validee',c.validee,'Inscriptions validées'],['en_cours',c.en_cours,'Commencées, non finies'],['confirmee',c.confirmee,'Élèves confirmés']];
+  $('#stats').innerHTML=S.map(([k,n,l])=>`<button class="stat${view===k?' on':''}" data-v="${k}"><b>${n}</b><span>${l}</span></button>`).join('')}
+$('#stats').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;limit=60;renderStats();render()});
+
+function filtered(){const q=$('#q').value.trim().toLowerCase(),fs=$('#fsuivi').value;
+  return rows.filter(r=>{
+    if(view==='validee'&&r.statut!=='validee')return false;
+    if(view==='a_traiter'&&!(r.statut==='validee'&&r.suivi==='a_traiter'))return false;
+    if(view==='en_cours'&&r.statut!=='en_cours')return false;
+    if(view==='confirmee'&&r.suivi!=='confirmee')return false;
+    if(fs&&r.suivi!==fs)return false;
+    if(q&&!`${r.prenom} ${r.nom} ${r.email} ${r.telephone} ${r.responsable}`.toLowerCase().includes(q))return false;
+    return true})}
+function render(){const list=filtered();
+  if(!list.length){$('#list').innerHTML=`<div class="empty">${view==='en_cours'?'Aucune inscription abandonnée en cours de route.':'Aucune inscription pour le moment.'}</div>`;return}
+  $('#list').innerHTML=list.slice(0,limit).map(r=>{const a=age(r.date_naissance);
+    return `<button class="row${sel===r.id?' sel':''}" data-id="${esc(r.id)}"><span class="n">${esc(name(r))}${a!==null?` <span style="font-weight:400;color:var(--soft)">· ${a} ans</span>`:''}</span><span class="d">${esc(fdate(r.validee_at||r.updated_at))}</span>
+    <span class="s">${r.statut==='en_cours'?`<span class="tag t-cours">Arrêtée à l’étape ${r.etape+1>4?4:r.etape+1} : ${esc(ETAPES[Math.min(4,r.etape+1)])}</span>`:`<span class="tag t-${esc(r.suivi)}">${esc(SUIVI[r.suivi]||r.suivi)}</span>`}
+    ${r.disciplines?.length?`<span>${esc(r.disciplines.join(', '))}</span>`:''}${r.formule?`<span>· ${esc(r.formule)}</span>`:''}</span></button>`}).join('')
+    +(list.length>limit?`<button class="btn light more" id="more">Afficher plus (${list.length-limit})</button>`:'')}
+$('#list').addEventListener('click',e=>{if(e.target.id==='more'){limit+=60;render();return}const b=e.target.closest('[data-id]');if(b)openD(b.dataset.id)});
+$('#q').addEventListener('input',()=>{limit=60;render()});$('#fsuivi').addEventListener('change',render);
+
+/* Fiche */
+function openD(id){const r=rows.find(x=>x.id===id);if(!r){$('#detail').hidden=true;sel=null;return}sel=id;render();
+  const a=age(r.date_naissance),tel=(r.telephone||'').replace(/[^\d+]/g,''),wa=tel.replace(/^0/,'33').replace(/^\+/,'');
+  const kv=[['Statut',r.statut==='validee'?`Validée le ${fdate(r.validee_at)}`:`En cours (étape ${r.etape} terminée sur 4)`],['Date de naissance',r.date_naissance?`${new Date(r.date_naissance).toLocaleDateString('fr-FR')}${a!==null?` (${a} ans)`:''}`:''],['Responsable',r.responsable],['Téléphone',r.telephone],['E-mail',r.email],['Discipline(s)',(r.disciplines||[]).join(', ')],['Formule',r.formule],['Niveau',r.niveau],['Jour préféré',r.jour],['Message',r.message],['Droit à l’image',r.droit_image==null?'':(r.droit_image?'Oui':'Non')],['Commencée le',fdate(r.created_at)]].filter(x=>x[1]);
+  $('#detail').innerHTML=`<button class="btn light close" id="dclose">‹ Retour à la liste</button>
+  <h2>${esc(name(r))}</h2><div class="sub">${r.statut==='validee'?`<span class="tag t-${esc(r.suivi)}">${esc(SUIVI[r.suivi])}</span>`:'<span class="tag t-cours">Inscription non terminée</span>'}</div>
+  <div class="acts">${tel?`<a class="btn" href="tel:${esc(tel)}">Appeler</a><a class="btn light" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${r.email?`<a class="btn light" href="mailto:${esc(r.email)}">E-mail</a>`:''}</div>
+  <dl class="kv">${kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+  <label class="fl">Suivi<select id="dsuivi">${Object.entries(SUIVI).map(([k,l])=>`<option value="${k}"${r.suivi===k?' selected':''}>${l}</option>`).join('')}</select></label>
+  <label class="fl">Note interne<textarea id="dnote" rows="4" placeholder="Ex. : appelée le 10/12, essai samedi">${esc(r.note_admin||'')}</textarea></label>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="dsave">Enregistrer</button><button class="btn danger" id="ddel">Supprimer</button><span class="saved" id="dok"></span></div>`;
+  $('#detail').hidden=false;
+  $('#dclose').onclick=()=>{$('#detail').hidden=true;sel=null;render()};
+  $('#dsave').onclick=async()=>{const b=$('#dsave');b.disabled=true;
+    const {error}=await sb.from('inscriptions').update({suivi:$('#dsuivi').value,note_admin:$('#dnote').value.trim()||null}).eq('id',r.id);
+    b.disabled=false;if(error){$('#dok').style.color='#c62828';$('#dok').textContent='Erreur, réessayez.';return}
+    Object.assign(r,{suivi:$('#dsuivi').value,note_admin:$('#dnote').value.trim()||null});$('#dok').style.color='';$('#dok').textContent='Enregistré';renderStats();render();setTimeout(()=>{const o=$('#dok');if(o)o.textContent=''},2000)};
+  $('#ddel').onclick=async()=>{const b=$('#ddel');
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmer la suppression';return}
+    const {error}=await sb.from('inscriptions').delete().eq('id',r.id);if(error){$('#dok').textContent='Suppression impossible.';return}
+    rows=rows.filter(x=>x.id!==r.id);sel=null;$('#detail').hidden=true;renderStats();render()};
+}
+
+/* Export CSV (ouvrable dans Excel / Numbers) */
+$('#csv').addEventListener('click',()=>{const list=filtered();
+  const cols=[['Prénom','prenom'],['Nom','nom'],['Date de naissance','date_naissance'],['Responsable','responsable'],['Téléphone','telephone'],['E-mail','email'],['Disciplines',r=>(r.disciplines||[]).join(' / ')],['Formule','formule'],['Niveau','niveau'],['Jour','jour'],['Message','message'],['Droit image',r=>r.droit_image?'oui':'non'],['Statut','statut'],['Suivi',r=>SUIVI[r.suivi]||''],['Note','note_admin'],['Commencée le','created_at'],['Validée le','validee_at']];
+  const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv='﻿'+[cols.map(c=>c[0]).join(';'),...list.map(r=>cols.map(([,k])=>cell(typeof k==='function'?k(r):r[k])).join(';'))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`inscriptions-${new Date().toLocaleDateString('fr-CA')}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+
+async function start(){showApp(true);$('#list').innerHTML='<div class="empty">Chargement…</div>';await load()}
+sb.auth.getSession().then(({data})=>{if(data.session)start();else showApp(false)});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT')showApp(false)});
+setInterval(()=>{if(!$('#app').hidden&&document.visibilityState==='visible')load()},60000);
+}
+</script>
+</body>
+</html>
