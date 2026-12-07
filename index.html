@@ -85,16 +85,18 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
 .cta{display:flex;flex-wrap:wrap;gap:12px}.cta .ghost{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14px;color:#f0cdd6}.chips span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--crim2);margin-right:8px;vertical-align:2px}
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,9vw,120px);z-index:1}
-@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}@media(max-width:600px){.hero .logo{display:none}.hero h1{font-size:clamp(30px,9vw,40px)}.hero p{font-size:16px}.hero-in{padding-bottom:110px}.cta .btn{flex:1 1 auto}}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}.hero .m{display:none}@media(max-width:600px){.hero{padding-top:0;background:#111;min-height:max(100svh,700px)}.hero .photo{mix-blend-mode:normal;opacity:1;object-position:50% 18%}.hero::before{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 40%,rgba(58,12,25,.88) 64%,#3a0c19 100%)}.hero .logo,.hero .chips,.hero .ghost,.hero .d{display:none}.hero .m{display:block}.hero-in{padding:0 20px 84px}.hero h1{font-size:34px;margin-bottom:10px}.hero p{font-size:15px;margin-bottom:20px;color:#f3d6de}.cta .btn{flex:1 1 100%}.hero .tag{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;margin-bottom:14px}.hero .facts{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#f0cdd6;text-align:center}.hero .facts b{display:block;color:#fff;font-size:15px}}
 @media(min-width:900px){.hero .photo{left:auto;width:58%;mix-blend-mode:normal;opacity:1;object-position:50% 25%}.hero::before{background:linear-gradient(90deg,var(--deep) 0%,rgba(58,12,25,.92) 40%,rgba(58,12,25,.35) 58%,rgba(58,12,25,0) 78%)}.hero{padding-top:90px}.hero .photo{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%);mask-image:linear-gradient(90deg,transparent 0%,#000 35%)}.hero-in{padding-bottom:15vh}.hero .logo{width:230px}.hero p{max-width:40ch}}
 </style>
 <section class="hero" id="accueil">
   <img class="photo" src="img/hero.webp" alt="Grazielle Silva Franca en grand jeté" fetchpriority="high">
   <div class="hero-in">
     <img class="logo" src="img/mark-blanc.png" alt="Logo de L'Académie de Danse G">
+    <span class="tag m">Inscriptions ouvertes · Marseille</span>
     <h1>L'Académie<br>de Danse G</h1>
-    <p>Classique, contemporain et modern jazz à Marseille, enseignés par Grazielle Silva Franca, vice-championne d'Europe. Les samedis et dimanches après-midi.</p>
+    <p><span class="d">Classique, contemporain et modern jazz à Marseille, enseignés par Grazielle Silva Franca, vice-championne d'Europe. Les samedis et dimanches après-midi.</span><span class="m">Classique, contemporain et modern jazz avec une vice-championne d'Europe.</span></p>
     <div class="cta"><a class="btn" href="#inscription">Je m'inscris</a><a class="btn ghost" href="#cours">Découvrir les cours</a></div>
+    <div class="facts m"><div><b>Dès 4 ans</b>tous niveaux</div><div><b>Sam. et dim.</b>14h à 18h</div><div><b>15 €</b>le cours</div></div>
     <div class="chips"><span>Dès 4 ans</span><span>Week-ends, après-midi</span><span>Cours à partir de 15 €</span></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 260 10, 520 120, 820 64 C 1060 20, 1260 40, 1440 80 L1440 120 L0 120Z" fill="var(--bg)"/><path d="M0 70 C 260 10, 520 120, 820 64 C 1060 20, 1260 40, 1440 80" fill="none" stroke="url(#rib)" stroke-width="5"/></svg>
