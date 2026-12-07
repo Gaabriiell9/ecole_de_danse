@@ -41,7 +41,7 @@ body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color
   <div class="bar"><a class="back" href="index.html">‹ Retour au site</a><a class="brand" href="index.html"><img src="img/mark-blanc.png" alt="">L'Académie<br>de Danse Grâce</a></div>
   <h1 id="title">L'élève</h1>
   <div class="prog" aria-hidden="true"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
-  <div class="lbl"><span id="count">Étape 1 sur 4</span><span class="save" id="save" hidden>Progression enregistrée</span></div>
+  <div class="lbl"><span id="count">Étape 1 sur 4</span><span class="save" id="save" hidden></span></div>
 </header>
 
 <style>
@@ -104,7 +104,7 @@ textarea{min-height:110px;resize:vertical}
   <section class="step" data-t="Vérification">
     <p class="intro">Vérifiez vos informations avant de valider.</p>
     <dl class="recap" id="recap"></dl>
-    <label class="f">Un mot pour Grazielle<textarea name="message" placeholder="Expérience, objectifs, questions…"></textarea></label>
+    <label class="f">Un message pour l'école<textarea name="message" placeholder="Expérience, objectifs, questions…"></textarea></label>
     <label class="chk"><input type="checkbox" name="droit_image"> J'accepte que des photos et vidéos des cours et spectacles soient utilisées pour la communication de l'Académie.</label>
     <label class="chk"><input type="checkbox" name="rgpd" required> J'accepte que mes données soient utilisées uniquement pour gérer cette inscription. <span class="req">*</span></label>
   </section>
@@ -115,7 +115,7 @@ textarea{min-height:110px;resize:vertical}
   <div style="text-align:center;padding:20px 0">
     <img src="img/mark.png" alt="" style="width:120px;margin:0 auto 16px;display:block">
     <h2 style="font-size:28px;margin:0 0 10px" id="doneT">Inscription envoyée</h2>
-    <p class="intro" style="max-width:34ch;margin:0 auto 24px">Grazielle vous recontacte très vite pour confirmer le cours, le créneau et le règlement.</p>
+    <p class="intro" style="max-width:34ch;margin:0 auto 24px">L'école vous recontacte très vite pour confirmer le cours, le créneau et le règlement.</p>
     <a class="btn" href="index.html" style="max-width:320px;margin:0 auto">Retour au site</a>
   </div>
 </section>
@@ -174,11 +174,11 @@ $('#dn').addEventListener('change',upParent);
 const saveEl=$('#save');
 const save=async(etape,valider=false,keep=false)=>{
   st.data=collect();store();
-  saveEl.hidden=false;saveEl.className='save wait';saveEl.textContent='Enregistrement…';
+  
   const body=JSON.stringify({p_id:st.id,p_etape:etape,p_data:{...st.data,user_agent:navigator.userAgent},p_valider:valider});
   try{const r=await fetch(SB_URL+'/rest/v1/rpc/save_inscription',{method:'POST',keepalive:keep,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body});
-    if(!r.ok)throw 0;saveEl.className='save';saveEl.textContent='Progression enregistrée';return true}
-  catch(_){saveEl.className='save off';saveEl.textContent='Hors ligne, gardé sur l’appareil';return false}};
+    if(!r.ok)throw 0;saveEl.hidden=true;return true}
+  catch(_){saveEl.hidden=false;saveEl.className='save off';saveEl.textContent='Connexion instable';return false}};
 
 /* Validation de l'étape affichée */
 const err=$('#err');
