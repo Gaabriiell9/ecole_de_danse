@@ -132,6 +132,13 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
 .founder .bgmark{position:absolute;right:-80px;top:-40px;width:420px;opacity:.06;pointer-events:none}
 .ph{position:relative;max-width:460px}.ph img.p{border-radius:240px 240px 24px 24px;aspect-ratio:4/5;object-fit:cover;width:100%;border:3px solid rgba(244,169,188,.35)}
 .ph .badge{position:absolute;right:-6px;bottom:-18px;width:110px;height:110px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}.ph .badge img{width:78px}
+.ph2{position:relative;width:100%;max-width:470px;margin:0 auto;aspect-ratio:4/5;isolation:isolate}
+.ph2 .bigname{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:800 clamp(58px,17vw,104px)/1 Montserrat,sans-serif;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(244,169,188,.5);white-space:nowrap;z-index:0;pointer-events:none}
+.ph2 .arch{position:absolute;left:9%;right:9%;top:22%;bottom:0;border-radius:999px 999px 26px 26px;background:linear-gradient(170deg,#c33a5d 0%,#8c2142 45%,#4a0f20 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.35);z-index:1}
+.ph2 .cut{position:absolute;left:9%;bottom:0;width:82%;height:auto;z-index:2;filter:drop-shadow(0 16px 28px rgba(0,0,0,.3));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(270deg,transparent 0%,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(270deg,transparent 0%,#000 14%);mask-composite:intersect}
+.ph2 .pill{position:absolute;left:0;bottom:12%;z-index:3;background:#fff;color:var(--wine);border-radius:16px;padding:10px 14px;font-size:12.5px;line-height:1.35;box-shadow:0 14px 30px rgba(0,0,0,.3)}.ph2 .pill b{display:block;color:var(--crim);font-size:13.5px}
+.ph2 .badge{position:absolute;right:2%;top:20%;z-index:3;width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}.ph2 .badge img{width:60px}
+@media(max-width:600px){.ph2{max-width:360px}.ph2 .bigname{font-size:13vw}.ph2 .badge{width:68px;height:68px}.ph2 .badge img{width:48px}.ph2 .pill{bottom:8%}}
 .prix{list-style:none;padding:0;margin:28px 0 0;display:grid}
 .prix li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-top:1px solid rgba(247,233,237,.15);font-size:15px}
 .prix b{font:700 20px/1.3 Montserrat,sans-serif;color:#f4a9bc}
@@ -140,7 +147,12 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
 <section class="band founder" id="fondatrice">
   <img class="bgmark" src="img/mark-blanc.png" alt="" aria-hidden="true">
   <div class="wrap">
-  <div class="ph"><img class="p" src="img/fondatrice.webp" alt="Portrait de Grazielle Silva Franca" loading="lazy"><div class="badge"><img src="img/mark.png" alt=""></div></div>
+  <div class="ph2">
+    <span class="bigname" aria-hidden="true">GRAZIELLE</span>
+    <img class="cut" src="img/grazielle.webp" alt="Portrait de Grazielle Silva Franca" loading="lazy">
+    <div class="pill"><b>Vice-championne d'Europe</b>Madrid 2026 · Supérieur 1</div>
+    <div class="badge"><img src="img/mark.png" alt=""></div>
+  </div>
   <div>
     <div class="kick">La fondatrice</div>
     <h2>Grazielle Silva Franca</h2>
