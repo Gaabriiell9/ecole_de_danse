@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inscription · L'Académie de Danse Grâce</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3a0c19">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rassurant et rapide : on avance pas à pas, rien ne se perd.
+   IDEA: une fiche d'inscription en quatre temps, comme les quatre temps d'une mesure.
+   PICTURE: la barre de progression en ruban cramoisi, l'étape en cours en grand.
+   COLOUR+TYPE: bordeaux profond, blanc, cramoisi ; Montserrat comme le logo.
+   LAYOUT: une colonne, boutons en bas à portée de pouce, mobile d'abord. */
+:root{color-scheme:light dark;--crim:#a3264a;--crim2:#c33a5d;--wine:#5c1428;--deep:#3a0c19;--bg:light-dark(#faf5f6,#1c070d);--card:light-dark(#fff,#2a0b14);--ink:light-dark(#2a0a13,#f7e9ed);--soft:light-dark(#6d4a54,#cfb0b9);--line:light-dark(#ead8dd,#4a1a27);--acc:light-dark(#a3264a,#f08aa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:400 16px/1.55 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:linear-gradient(160deg,var(--wine),var(--deep));color:#fff;padding:max(14px,env(safe-area-inset-top)) 20px 22px}
+.hd .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;color:#f0cdd6;text-decoration:none;font-size:14px;font-weight:500;min-height:44px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font:600 11.5px/1.25 Montserrat,sans-serif;text-transform:uppercase}.brand img{width:40px}
+.hd h1{max-width:640px;margin:14px auto 0;font-size:clamp(24px,6.4vw,32px);font-weight:600;line-height:1.15}
+.prog{max-width:640px;margin:16px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.prog div{height:5px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.prog div i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4a9bc,var(--crim2));transition:width .4s}
+.prog div.done i,.prog div.cur i{width:100%}
+.lbl{max-width:640px;margin:10px auto 0;display:flex;justify-content:space-between;font-size:13px;color:#f0cdd6}
+.save[hidden]{display:none!important}.save{display:inline-flex;align-items:center;gap:6px}.save::before{content:"";width:7px;height:7px;border-radius:50%;background:#7ee0a1}.save.wait::before{background:#f4d06f}.save.off::before{background:#ff8fa3}
+</style>
+<header class="hd">
+  <div class="bar"><a class="back" href="index.html">‹ Retour au site</a><a class="brand" href="index.html"><img src="img/mark-blanc.png" alt="">L'Académie<br>de Danse Grâce</a></div>
+  <h1 id="title">L'élève</h1>
+  <div class="prog" aria-hidden="true"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
+  <div class="lbl"><span id="count">Étape 1 sur 4</span><span class="save" id="save" hidden>Progression enregistrée</span></div>
+</header>
+
+<style>
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:24px 20px 140px}
+.step{display:none;animation:in .35s ease}.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro{color:var(--soft);margin:0 0 20px;font-size:15px}
+.f{display:block;margin-bottom:18px;font-size:14px;font-weight:500;color:var(--soft)}
+.f>input,.f>select,.f>textarea{display:block;margin-top:6px}
+input,select,textarea{width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 16px Montserrat,sans-serif;-webkit-appearance:none;appearance:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--crim)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--crim) 50%),linear-gradient(135deg,var(--crim) 50%,transparent 50%);background-position:calc(100% - 22px) 24px,calc(100% - 16px) 24px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+textarea{min-height:110px;resize:vertical}
+[aria-invalid=true]{border-color:#d33!important}
+.req{color:var(--acc)}.two{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.parent{background:light-dark(#f8eef0,#2e0d17);border-radius:16px;padding:16px 16px 2px;margin-bottom:18px}.parent p{margin:0 0 12px;font-size:14px;color:var(--soft)}
+.choices{display:grid;gap:10px;margin:8px 0 20px}
+.choices.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ch{position:relative;display:block}.ch input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.ch span{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;transition:.2s;font-weight:500}
+.c3 .ch span{justify-content:center;text-align:center;padding:10px 6px;font-size:clamp(13px,3.6vw,15px);white-space:nowrap}
+.ch span small{font-weight:600;color:var(--acc);white-space:nowrap}
+.ch input:checked+span{border-color:var(--crim);background:light-dark(#fbeef2,#3d1220);box-shadow:inset 0 0 0 1px var(--crim)}
+.ch input:focus-visible+span{outline:2px solid var(--crim);outline-offset:2px}
+.gl{font-size:14px;font-weight:500;color:var(--soft)}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--soft);margin-bottom:14px}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--crim);-webkit-appearance:auto;appearance:auto}
+.recap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:20px}
+.recap div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px}.recap div:first-child{border-top:0}
+.recap dt{color:var(--soft);font-size:13px;font-weight:500}.recap dd{margin:0;font-weight:500;overflow-wrap:anywhere;display:flex;justify-content:space-between;align-items:center;gap:10px}.recap .edit{flex:none}
+.edit{background:none;border:0;color:var(--acc);font:600 14px Montserrat,sans-serif;padding:0;cursor:pointer;min-height:44px}
+.err{color:#c62828;font-size:14px;min-height:1.2em;margin:4px 0 0}
+</style>
+<main>
+<form id="f" novalidate autocomplete="on">
+  <section class="step on" data-t="L'élève">
+    <p class="intro">Qui va danser ? Si c'est pour votre enfant, indiquez ses informations.</p>
+    <div class="two"><label class="f">Prénom <span class="req">*</span><input name="prenom" autocomplete="given-name" required></label>
+    <label class="f">Nom <span class="req">*</span><input name="nom" autocomplete="family-name" required></label></div>
+    <label class="f">Date de naissance <span class="req">*</span><input type="date" name="date_naissance" id="dn" required></label>
+    <div class="parent" id="parent" hidden><p>L'élève est mineur : un responsable légal doit compléter l'inscription.</p>
+      <label class="f">Nom et prénom du responsable <span class="req">*</span><input name="responsable" id="resp" autocomplete="name"></label></div>
+  </section>
+
+  <section class="step" data-t="Vos coordonnées">
+    <p class="intro">Pour que Grazielle puisse vous recontacter.</p>
+    <label class="f">Téléphone <span class="req">*</span><input type="tel" name="telephone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required pattern="[0-9 +().-]{8,}"></label>
+    <label class="f">E-mail <span class="req">*</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+  </section>
+
+  <section class="step" data-t="Le cours">
+    <div class="gl">Discipline(s) <span class="req">*</span></div>
+    <div class="choices c3" id="disc"></div>
+    <div class="gl">Formule <span class="req">*</span></div>
+    <div class="choices" id="form"></div>
+    <div class="gl">Niveau</div>
+    <div class="choices c3" id="niv"></div>
+    <label class="f">Jour préféré<select name="jour"><option>Samedi</option><option>Dimanche</option><option>Les deux</option></select></label>
+  </section>
+
+  <section class="step" data-t="Vérification">
+    <p class="intro">Vérifiez vos informations avant de valider.</p>
+    <dl class="recap" id="recap"></dl>
+    <label class="f">Un mot pour Grazielle<textarea name="message" placeholder="Expérience, objectifs, questions…"></textarea></label>
+    <label class="chk"><input type="checkbox" name="droit_image"> J'accepte que des photos et vidéos des cours et spectacles soient utilisées pour la communication de l'Académie.</label>
+    <label class="chk"><input type="checkbox" name="rgpd" required> J'accepte que mes données soient utilisées uniquement pour gérer cette inscription. <span class="req">*</span></label>
+  </section>
+  <p class="err" id="err" role="alert"></p>
+</form>
+
+<section class="step" id="done">
+  <div style="text-align:center;padding:20px 0">
+    <img src="img/mark.png" alt="" style="width:120px;margin:0 auto 16px;display:block">
+    <h2 style="font-size:28px;margin:0 0 10px" id="doneT">Inscription envoyée</h2>
+    <p class="intro" style="max-width:34ch;margin:0 auto 24px">Grazielle vous recontacte très vite pour confirmer le cours, le créneau et le règlement.</p>
+    <a class="btn" href="index.html" style="max-width:320px;margin:0 auto">Retour au site</a>
+  </div>
+</section>
+</main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+.nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--crim2),var(--crim) 55%,var(--wine));color:#fff;font:600 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(163,38,74,.28)}
+.btn:disabled{opacity:.6}
+.prev{min-width:54px;padding:0 18px;background:var(--card);color:var(--acc);border:1.5px solid var(--line);box-shadow:none}
+.prev[hidden]{display:none}.nav .in.solo{grid-template-columns:1fr}
+.resume{max-width:640px;margin:0 auto 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.resume button{background:none;border:0;padding:0 4px;flex:none;color:var(--acc);font:600 14px Montserrat,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
+</style>
+<div class="nav" id="navbar"><div class="in" id="navin"><button class="btn prev" type="button" id="prev" hidden aria-label="Étape précédente">‹</button><button class="btn" type="button" id="next">Suivant</button></div></div>
+
+<script>
+{
+const SB_URL='https://yvtosdwpkxuawpayzvpg.supabase.co';
+const SB_KEY='sb_publishable_-de9BpWefnR8ErOmDfs3BQ_61XEjr7R';
+const KEY='inscription-grace';
+const FORMULES=[["1 cours à l'unité",'15 €'],['1 cours par semaine','45 €/mois'],['2 cours par semaine','75 €/mois'],['3 cours par semaine','100 €/mois']];
+const $=s=>document.querySelector(s),f=$('#f'),steps=[...f.querySelectorAll('.step')];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#disc').innerHTML=['Classique','Contemporain','Modern jazz'].map(n=>`<label class="ch"><input type="checkbox" name="disciplines" value="${n}"><span>${n}</span></label>`).join('');
+$('#form').innerHTML=FORMULES.map(([n,p])=>`<label class="ch"><input type="radio" name="formule" value="${n} (${p})" required><span>${n}<small>${p}</small></span></label>`).join('');
+$('#niv').innerHTML=['Débutant','Intermédiaire','Avancé'].map((n,i)=>`<label class="ch"><input type="radio" name="niveau" value="${n}"${i?'':' checked'}><span>${n}</span></label>`).join('');
+
+/* Brouillon local : identifiant de l'inscription + réponses, pour reprendre plus tard */
+let st={id:null,step:0,data:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.id)st=s}catch(_){}
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}};
+
+const collect=()=>{const d={};
+  for(const el of f.elements){if(!el.name)continue;
+    if(el.type==='checkbox'&&el.name==='disciplines'){(d.disciplines||=[]);if(el.checked)d.disciplines.push(el.value)}
+    else if(el.type==='checkbox')d[el.name]=el.checked;
+    else if(el.type==='radio'){if(el.checked)d[el.name]=el.value}
+    else d[el.name]=el.value.trim()}
+  return d};
+const fill=d=>{for(const el of f.elements){if(!el.name||!(el.name in d))continue;const v=d[el.name];
+  if(el.name==='disciplines')el.checked=(v||[]).includes(el.value);
+  else if(el.type==='checkbox')el.checked=!!v;
+  else if(el.type==='radio')el.checked=el.value===v;
+  else el.value=v}};
+
+/* Âge et responsable légal */
+const age=v=>{if(!v)return null;const[y,m,dd]=v.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<dd))a--;return a};
+const upParent=()=>{const a=age($('#dn').value),minor=a!==null&&a<18;$('#parent').hidden=!minor;$('#resp').required=minor};
+$('#dn').addEventListener('change',upParent);
+
+/* Enregistrement en base : chaque étape est envoyée, même si l'inscription n'est jamais validée */
+const saveEl=$('#save');
+const save=async(etape,valider=false,keep=false)=>{
+  st.data=collect();store();
+  saveEl.hidden=false;saveEl.className='save wait';saveEl.textContent='Enregistrement…';
+  const body=JSON.stringify({p_id:st.id,p_etape:etape,p_data:{...st.data,user_agent:navigator.userAgent},p_valider:valider});
+  try{const r=await fetch(SB_URL+'/rest/v1/rpc/save_inscription',{method:'POST',keepalive:keep,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body});
+    if(!r.ok)throw 0;saveEl.className='save';saveEl.textContent='Progression enregistrée';return true}
+  catch(_){saveEl.className='save off';saveEl.textContent='Hors ligne, gardé sur l’appareil';return false}};
+
+/* Validation de l'étape affichée */
+const err=$('#err');
+const check=i=>{err.textContent='';const s=steps[i];let bad=null;
+  s.querySelectorAll('input[required],select[required]').forEach(el=>{if(el.type==='radio')return;
+    const ok=el.type==='checkbox'?el.checked:(el.value.trim()&&el.checkValidity());el.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=el});
+  if(bad){err.textContent=bad.type==='checkbox'?'Merci de cocher la case obligatoire.':bad.type==='email'?'Vérifiez l’adresse e-mail.':bad.type==='tel'?'Vérifiez le numéro de téléphone.':'Merci de compléter les champs marqués d’une étoile.';bad.focus();return false}
+  if(i===0){const a=age($('#dn').value);if(a===null||a<2||a>100){err.textContent='Vérifiez la date de naissance.';$('#dn').focus();return false}}
+  if(i===2){if(!s.querySelector('[name=disciplines]:checked')){err.textContent='Choisissez au moins une discipline.';return false}
+    if(!s.querySelector('[name=formule]:checked')){err.textContent='Choisissez une formule.';return false}}
+  return true};
+
+/* Récapitulatif */
+const recap=()=>{const d=collect(),a=age(d.date_naissance);
+  const rows=[['Élève',`${d.prenom} ${d.nom}${a!==null?` (${a} ans)`:''}`,0],...(d.responsable&&a<18?[['Responsable',d.responsable,0]]:[]),['Téléphone',d.telephone,1],['E-mail',d.email,1],['Discipline(s)',(d.disciplines||[]).join(', '),2],['Formule',d.formule,2],['Niveau',`${d.niveau||''} · ${d.jour}`,2]];
+  $('#recap').innerHTML=rows.map(([k,v,s])=>`<div><dt>${esc(k)}</dt><dd><span>${esc(v)}</span><button type="button" class="edit" data-go="${s}">Modifier</button></dd></div>`).join('')};
+$('#recap').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+
+/* Navigation */
+const bars=[...document.querySelectorAll('.prog div')];
+const go=i=>{st.step=i;store();steps.forEach((s,k)=>s.classList.toggle('on',k===i));
+  bars.forEach((b,k)=>{b.classList.toggle('done',k<i);b.classList.toggle('cur',k===i)});
+  $('#title').textContent=steps[i].dataset.t;$('#count').textContent=`Étape ${i+1} sur 4`;
+  $('#prev').hidden=i===0;$('#navin').classList.toggle('solo',i===0);
+  $('#next').textContent=i===3?'Valider mon inscription':'Suivant';
+  if(i===3)recap();err.textContent='';scrollTo({top:0,behavior:'smooth'})};
+$('#prev').addEventListener('click',()=>go(Math.max(0,st.step-1)));
+$('#next').addEventListener('click',async()=>{const i=st.step;if(!check(i))return;
+  if(!st.id){st.id=uuid()}
+  const btn=$('#next');btn.disabled=true;
+  if(i<3){save(i+1);btn.disabled=false;go(i+1);return}
+  const ok=await save(4,true);btn.disabled=false;
+  if(!ok){err.textContent='Connexion impossible pour le moment. Vos réponses sont gardées sur cet appareil : réessayez dans un instant.';return}
+  try{localStorage.removeItem(KEY)}catch(_){}
+  f.hidden=true;$('#navbar').hidden=true;document.querySelector('.resume')?.remove();$('#done').classList.add('on');$('#doneT').textContent=`Merci ${st.data.prenom} !`;
+  bars.forEach(b=>{b.classList.add('done')});$('#title').textContent='C’est envoyé';$('#count').textContent='Inscription validée';scrollTo(0,0)});
+f.addEventListener('submit',e=>{e.preventDefault();$('#next').click()});
+const clr=e=>{if(e.target.hasAttribute&&e.target.hasAttribute('aria-invalid'))e.target.setAttribute('aria-invalid','false')};f.addEventListener('input',clr);f.addEventListener('change',clr);
+
+/* Si la personne quitte la page en cours de route, on enregistre ce qui est déjà saisi */
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&st.id&&!f.hidden)save(Math.max(1,Math.min(4,st.step)),false,true)});
+
+/* Formule choisie depuis la page tarifs (?formule=0..3) */
+const q=new URLSearchParams(location.search).get('formule');
+if(q!==null&&FORMULES[+q]){const r=f.querySelectorAll('[name=formule]')[+q];if(r)r.checked=true}
+
+/* Reprise d'une inscription commencée */
+if(st.id&&st.data){fill(st.data);upParent();
+  if(q!==null&&FORMULES[+q])f.querySelectorAll('[name=formule]')[+q].checked=true;
+  const box=document.createElement('div');box.className='resume';
+  box.innerHTML='<span>Nous avons gardé votre inscription commencée.</span><button type="button">Recommencer</button>';
+  box.querySelector('button').onclick=()=>{try{localStorage.removeItem(KEY)}catch(_){};location.href=location.pathname};
+  $('main').prepend(box);go(Math.min(st.step||0,3))}else go(0);
+}
+</script>
+</body>
+</html>

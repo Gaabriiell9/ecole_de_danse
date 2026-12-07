@@ -68,7 +68,7 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
   <a class="brand" href="#accueil" aria-label="L'Académie de Danse Grâce, accueil"><img class="w" src="img/mark-blanc.png" alt=""><img class="c" src="img/mark.png" alt=""><span>L'Académie<br>de Danse Grâce</span></a>
   <nav class="nav" id="nav">
     <a href="#cours">Les cours</a><a href="#fondatrice">La fondatrice</a><a href="#planning">Planning</a><a href="#tarifs">Tarifs</a><a href="#galerie">Galerie</a>
-    <a class="btn" href="#inscription">S'inscrire</a>
+    <a class="btn" href="inscription.html">S'inscrire</a>
   </nav>
   <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </header>
@@ -95,7 +95,7 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
     <span class="tag m">Inscriptions ouvertes · Marseille</span>
     <h1><span class="d">L'Académie<br>de Danse Grâce</span><span class="m">Dansez avec<b>une championne</b></span></h1>
     <p><span class="d">Classique, contemporain et modern jazz à Marseille, enseignés par Grazielle Silva Franca, vice-championne d'Europe en Supérieur 1. Les samedis et dimanches après-midi.</span><span class="m">Grazielle Silva Franca, vice-championne d'Europe en Supérieur 1, ouvre son académie.</span></p>
-    <div class="cta"><a class="btn" href="#inscription">Je m'inscris</a><a class="btn ghost" href="#cours">Découvrir les cours</a></div>
+    <div class="cta"><a class="btn" href="inscription.html">Je m'inscris</a><a class="btn ghost" href="#cours">Découvrir les cours</a></div>
     <div class="facts m"><div><b>Dès 4 ans</b>tous niveaux</div><div><b>Sam. et dim.</b>14h à 18h</div><div><b>15 €</b>le cours</div></div>
     <div class="chips"><span>Dès 4 ans</span><span>Week-ends, après-midi</span><span>Cours à partir de 15 €</span></div>
   </div>
@@ -212,38 +212,14 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff8fa3}
 .insc .btn{background:#fff;color:var(--crim)}
 .ok{text-align:center;padding:30px 0}.ok img{width:140px;margin:0 auto 18px}
 .recap{text-align:left;background:rgba(255,255,255,.07);border-radius:16px;padding:18px 20px;margin:22px 0;font-size:15px;white-space:pre-wrap}
+.steps{list-style:none;padding:0;margin:30px 0 28px;display:grid;gap:10px;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px}.steps li::before{content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--crim);display:grid;place-items:center;font-weight:700}.steps b{color:#fff;font-weight:600}.steps span{font-size:14px;color:#e6c6cf}
 </style>
 <section class="band insc" id="inscription"><div class="wrap">
   <div class="kick">Inscription</div>
   <h2>Rejoindre l'Académie</h2>
-  <p class="lead" style="margin-top:16px">Remplissez ce formulaire en deux minutes. Grazielle vous recontacte pour confirmer le cours, le créneau et le règlement.</p>
-  <form id="form" novalidate>
-    <fieldset><legend>L'élève</legend>
-      <div class="row"><label class="f">Prénom <span class="req">*</span><input name="prenom" autocomplete="given-name" required></label>
-      <label class="f">Nom <span class="req">*</span><input name="nom" autocomplete="family-name" required></label></div>
-      <label class="f">Date de naissance <span class="req">*</span><input type="date" name="naissance" id="naissance" required></label>
-    </fieldset>
-    <fieldset id="parent" hidden><legend>Responsable légal</legend>
-      <label class="f">Nom et prénom du parent <span class="req">*</span><input name="parent" id="parentInput" autocomplete="name"></label>
-    </fieldset>
-    <fieldset><legend>Contact</legend>
-      <div class="row"><label class="f">Téléphone <span class="req">*</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required></label>
-      <label class="f">E-mail <span class="req">*</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label></div>
-    </fieldset>
-    <fieldset><legend>Le cours</legend>
-      <div style="font-size:14px;font-weight:500;color:#f0cdd6">Discipline(s) <span class="req">*</span></div>
-      <div class="pills" id="disciplines"></div>
-      <div class="row"><label class="f">Formule <span class="req">*</span><select name="formule" id="formule" required><option value="">Choisir</option></select></label>
-      <label class="f">Niveau<select name="niveau"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select></label></div>
-      <label class="f">Jour préféré<select name="jour"><option>Samedi</option><option>Dimanche</option><option>Les deux</option></select></label>
-      <label class="f">Un mot pour Grazielle<textarea name="message" placeholder="Expérience, objectifs, questions…"></textarea></label>
-    </fieldset>
-    <label class="chk"><input type="checkbox" name="image"> J'accepte que des photos et vidéos des cours et spectacles soient utilisées pour la communication de l'Académie.</label>
-    <label class="chk"><input type="checkbox" name="rgpd" required> J'accepte que mes données soient utilisées uniquement pour gérer cette inscription. <span class="req">*</span></label>
-    <div class="err" id="err" role="alert"></div>
-    <button class="btn" type="submit" id="send" style="min-height:56px;font-size:16px">Envoyer ma demande d'inscription</button>
-  </form>
-  <div class="ok" id="ok" hidden></div>
+  <p class="lead" style="margin-top:16px">Quatre étapes rapides, votre progression est enregistrée au fur et à mesure. Grazielle vous recontacte ensuite pour confirmer le cours, le créneau et le règlement.</p>
+  <ol class="steps"><li><b>L'élève</b><span>Nom, prénom, date de naissance</span></li><li><b>Contact</b><span>Téléphone et e-mail</span></li><li><b>Le cours</b><span>Discipline, formule, niveau</span></li><li><b>Validation</b><span>Récapitulatif et accord</span></li></ol>
+  <a class="btn" href="inscription.html" style="min-height:56px;font-size:16px;width:100%;max-width:420px">Commencer mon inscription</a>
 </div></section>
 
 <style>
@@ -264,12 +240,10 @@ footer .lk{width:110px}footer .fn{font:700 18px/1.15 Montserrat,sans-serif;text-
   </div>
   <div class="copy">© <span id="y"></span> L'Académie de Danse Grâce · Site réalisé par <a href="https://gf-web.fr">GF Web</a></div>
 </footer>
-<a class="btn mcta" id="mcta" href="#inscription">S'inscrire aux cours</a>
+<a class="btn mcta" id="mcta" href="inscription.html">S'inscrire aux cours</a>
 
 <script>
 {
-/* Branchement : renseigner l'URL et la clé publique Supabase (table "inscriptions", voir supabase.sql). Vide = mode démo. */
-const CONFIG={supabaseUrl:'',supabaseKey:'',email:'grazielle973@icloud.com'};
 
 const DISC=[
  {n:'Classique',img:'scene-classique',t:"La base de tout : placement, pointes de pied, port de bras, barre puis milieu. Rigueur et élégance, dès l'éveil."},
@@ -288,10 +262,8 @@ const $=s=>document.querySelector(s);
 
 $('#disc').innerHTML=DISC.map(d=>`<article class="dcard"><img src="img/${d.img}.webp" alt="${d.n}" loading="lazy"><div><h3>${d.n}</h3><p>${d.t}</p></div></article>`).join('');
 $('#days').innerHTML=DAYS.map(d=>`<div class="day"><h3>${d.d}<small>${d.h}</small></h3>${d.s.map(s=>`<div class="slot"><time>${s[0]}</time><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</div>`).join('');
-$('#plans').innerHTML=PLANS.map((p,i)=>`<div class="plan${p.star?' star':''}">${p.star?'<span class="tag">Le plus choisi</span>':''}<h3>${p.n}</h3><div class="price">${p.p}<small>${p.u}</small></div><p>${p.t}</p><a class="btn" href="#inscription" data-plan="${i}">Choisir</a></div>`).join('');
+$('#plans').innerHTML=PLANS.map((p,i)=>`<div class="plan${p.star?' star':''}">${p.star?'<span class="tag">Le plus choisi</span>':''}<h3>${p.n}</h3><div class="price">${p.p}<small>${p.u}</small></div><p>${p.t}</p><a class="btn" href="inscription.html?formule=${i}">Choisir</a></div>`).join('');
 $('#gal').innerHTML=GAL.map(g=>`<figure class="${g[2]||''}"><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy"></figure>`).join('');
-$('#disciplines').innerHTML=DISC.map(d=>`<label><input type="checkbox" name="disc" value="${d.n}"><span>${d.n}</span></label>`).join('');
-$('#formule').innerHTML+=PLANS.map(p=>`<option>${p.n} (${p.p}${p.u})</option>`).join('');
 $('#y').textContent=new Date().getFullYear();
 
 /* Menu */
@@ -310,38 +282,7 @@ const gal=$('#gal');const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.of
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
-/* Tarif choisi -> formule pré-remplie */
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#formule').selectedIndex=+a.dataset.plan+1}));
 
-/* Mineur -> responsable légal */
-const form=$('#form'),bd=$('#naissance'),par=$('#parent'),parIn=$('#parentInput');
-const age=()=>{if(!bd.value)return null;const[y,m,d]=bd.value.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a};
-bd.addEventListener('change',()=>{const a=age();par.hidden=!(a!==null&&a<18);parIn.required=!par.hidden});
-
-/* Envoi */
-form.addEventListener('submit',async e=>{
-  e.preventDefault();const err=$('#err');err.textContent='';
-  let bad=null;form.querySelectorAll('[required]').forEach(i=>{const v=i.type==='checkbox'?i.checked:i.checkValidity()&&i.value.trim();i.setAttribute('aria-invalid',!v);if(!v&&!bad)bad=i});
-  const disc=[...form.querySelectorAll('[name=disc]:checked')].map(i=>i.value);
-  if(bad){err.textContent='Merci de compléter les champs marqués d’une étoile.';bad.focus();return}
-  if(!disc.length){err.textContent='Choisissez au moins une discipline.';form.querySelector('[name=disc]').focus();return}
-  const f=new FormData(form),a=age();
-  const data={prenom:f.get('prenom').trim(),nom:f.get('nom').trim(),date_naissance:f.get('naissance'),age:a,responsable:a<18?f.get('parent').trim():null,telephone:f.get('tel').trim(),email:f.get('email').trim(),disciplines:disc,formule:f.get('formule'),niveau:f.get('niveau'),jour:f.get('jour'),message:f.get('message').trim(),droit_image:!!f.get('image')};
-  const btn=$('#send');btn.disabled=true;btn.textContent='Envoi en cours…';
-  let sent=false;
-  if(CONFIG.supabaseUrl){try{const r=await fetch(CONFIG.supabaseUrl+'/rest/v1/inscriptions',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.supabaseKey,Authorization:'Bearer '+CONFIG.supabaseKey,Prefer:'return=minimal'},body:JSON.stringify(data)});sent=r.ok}catch(_){}}
-  const recap=`Élève : ${data.prenom} ${data.nom} (${a} ans)${data.responsable?'\nResponsable : '+data.responsable:''}\nTéléphone : ${data.telephone}\nE-mail : ${data.email}\nDiscipline(s) : ${disc.join(', ')}\nFormule : ${data.formule}\nNiveau : ${data.niveau} · Jour : ${data.jour}${data.message?'\nMessage : '+data.message:''}`;
-  const ok=$('#ok');ok.innerHTML='';
-  const box=document.createElement('div');
-  box.innerHTML=`<img src="img/mark-blanc.png" alt=""><h2></h2><p class="lead" style="margin:14px auto 0"></p><div class="recap"></div><p class="lead" style="margin:0 auto 18px;font-size:15px"></p><a class="btn"></a>`;
-  box.querySelector('h2').textContent='Merci '+data.prenom+' !';
-  box.querySelector('.recap').textContent=recap;
-  if(sent){box.querySelector('.lead').textContent='Votre demande est bien enregistrée. Grazielle vous recontacte très vite pour confirmer votre créneau.';box.querySelectorAll('.lead')[1].remove();box.querySelector('a').remove()}
-  else{box.querySelector('.lead').textContent='Dernière étape : envoyez ce récapitulatif à Grazielle pour valider votre demande.';
-   box.querySelectorAll('.lead')[1].textContent='Adresse : '+CONFIG.email;
-   const l=box.querySelector('a');l.textContent='Envoyer par e-mail';l.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Inscription Académie de Danse Grâce : '+data.prenom+' '+data.nom)+'&body='+encodeURIComponent(recap)}
-  ok.append(box);form.hidden=true;ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'start'});
-});
 }
 </script>
 </body>
