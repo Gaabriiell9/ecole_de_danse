@@ -7,7 +7,7 @@
 <meta name="description" content="L'Académie de Danse Grâce, école de danse à Marseille fondée par Grazielle Silva Franca, vice-championne d'Europe de danse classique. Classique, contemporain, modern jazz, les week-ends après-midi.">
 <meta name="theme-color" content="#5c1428">
 <meta property="og:title" content="L'Académie de Danse Grâce">
-<meta property="og:description" content="Classique, contemporain et modern jazz à Marseille, les samedis et dimanches après-midi. Inscriptions ouvertes.">
+<meta property="og:description" content="Classique, contemporain, modern jazz et préparation physique à Marseille, dès 3 ans. Cours d'essai gratuit.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="L'Académie de Danse Grâce">
 <meta property="og:url" content="https://ecolededanse.vercel.app/">
@@ -92,19 +92,20 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
 .cta{display:flex;flex-wrap:wrap;gap:12px}.cta .ghost{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14px;color:#f0cdd6}.chips span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--crim2);margin-right:8px;vertical-align:2px}
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,9vw,120px);z-index:1}
-@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}.hero .m{display:none}@media(max-width:600px){.hero{padding-top:0;background:#111;min-height:max(100svh,700px)}.hero .photo{mix-blend-mode:normal;opacity:1;object-position:50% 18%}.hero::before{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 40%,rgba(58,12,25,.88) 64%,#3a0c19 100%)}.hero .logo,.hero .chips,.hero .ghost,.hero .d{display:none}.hero .m{display:block}.hero-in{padding:0 20px 84px}.hero h1{font-size:34px;margin-bottom:10px}.hero p{font-size:15px;margin-bottom:20px;color:#f3d6de}.cta .btn{flex:1 1 100%}.hero .tag{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;margin-bottom:14px}.hero h1 .m{text-transform:none;font-weight:300;font-size:clamp(30px,9.6vw,38px);line-height:1.05;letter-spacing:-.02em}.hero h1 .m b{display:block;font-weight:700}.hero .facts{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#f0cdd6;text-align:center}.hero .facts b{display:block;color:#fff;font-size:15px}}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:none}}.hero .shade{position:absolute;inset:0;z-index:-1;pointer-events:none}@media(max-width:600px){.hero .photo{object-position:62% 0%;transform:scale(1.35);transform-origin:60% 18%;animation:none}.hero::before{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 30%,rgba(58,12,25,.92) 48%,#3a0c19 62%)!important}}@media(min-width:601px){.hero .shade{background:linear-gradient(0deg,var(--deep) 0%,var(--deep) 36%,rgba(58,12,25,.9) 48%,rgba(58,12,25,0) 62%)}}.hero .m{display:none}@media(max-width:600px){.hero{padding-top:0;background:#111;min-height:max(100svh,700px)}.hero .photo{mix-blend-mode:normal;opacity:1;object-position:50% 18%}.hero::before{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 40%,rgba(58,12,25,.88) 64%,#3a0c19 100%)}.hero .logo,.hero .chips,.hero .ghost,.hero .d{display:none}.hero .m{display:block}.hero-in{padding:0 20px 84px}.hero h1{font-size:34px;margin-bottom:10px}.hero p{font-size:15px;margin-bottom:20px;color:#f3d6de}.cta .btn{flex:1 1 100%}.hero .tag{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;margin-bottom:14px}.hero h1 .m{text-transform:none;font-weight:300;font-size:clamp(30px,9.6vw,38px);line-height:1.05;letter-spacing:-.02em}.hero h1 .m b{display:block;font-weight:700}.hero .facts{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#f0cdd6;text-align:center}.hero .facts b{display:block;color:#fff;font-size:15px}}
 @media(min-width:900px){.hero .photo{left:auto;width:58%;mix-blend-mode:normal;opacity:1;object-position:50% 25%}.hero::before{background:linear-gradient(90deg,var(--deep) 0%,rgba(58,12,25,.92) 40%,rgba(58,12,25,.35) 58%,rgba(58,12,25,0) 78%)}.hero{padding-top:90px}.hero .photo{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%);mask-image:linear-gradient(90deg,transparent 0%,#000 35%)}.hero-in{padding-bottom:15vh}.hero .logo{width:230px}.hero p{max-width:40ch}}
 </style>
 <section class="hero" id="accueil">
   <img class="photo" src="img/hero.webp" alt="Grazielle Silva Franca en grand jeté" fetchpriority="high">
+  <div class="shade" aria-hidden="true"></div>
   <div class="hero-in">
     <img class="logo" src="img/mark-blanc.png" alt="Logo de L'Académie de Danse Grâce">
     <span class="tag m">Inscriptions ouvertes · Marseille</span>
     <h1><span class="d">L'Académie<br>de Danse Grâce</span><span class="m">Dansez avec<b>une championne</b></span></h1>
-    <p><span class="d">Classique, contemporain et modern jazz à Marseille, enseignés par Grazielle Silva Franca, vice-championne d'Europe en Supérieur 1. Les samedis et dimanches après-midi.</span><span class="m">Grazielle Silva Franca, vice-championne d'Europe en Supérieur 1, ouvre son académie.</span></p>
+    <p><span class="d">Classique, contemporain, modern jazz et préparation physique à Marseille, enseignés par Grazielle Silva Franca, vice-championne d'Europe en Supérieur 1. Les samedis et dimanches après-midi.</span><span class="m">Grazielle Silva Franca, vice-championne d'Europe en Supérieur 1, ouvre son académie.</span></p>
     <div class="cta"><a class="btn" href="inscription.html">Je m'inscris</a><a class="btn ghost" href="#cours">Découvrir les cours</a></div>
-    <div class="facts m"><div><b>Dès 4 ans</b>tous niveaux</div><div><b>Sam. et dim.</b>14h à 18h</div><div><b>15 €</b>le cours</div></div>
-    <div class="chips"><span>Dès 4 ans</span><span>Week-ends, après-midi</span><span>Cours à partir de 15 €</span></div>
+    <div class="facts m"><div><b>Dès 3 ans</b>tous niveaux</div><div><b>Sam. et dim.</b>14h à 18h</div><div><b>Essai</b>gratuit</div></div>
+    <div class="chips"><span>Dès 3 ans</span><span>Week-ends, après-midi</span><span>Cours d'essai gratuit</span></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 260 10, 520 120, 820 64 C 1060 20, 1260 40, 1440 80 L1440 120 L0 120Z" fill="var(--bg)"/><path d="M0 70 C 260 10, 520 120, 820 64 C 1060 20, 1260 40, 1440 80" fill="none" stroke="url(#rib)" stroke-width="5"/></svg>
 </section>
@@ -118,11 +119,11 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
 </style>
 <section class="band" id="cours"><div class="wrap">
   <div class="kick">Les cours</div>
-  <h2>Trois styles, une même exigence</h2>
-  <p class="lead" style="margin-top:16px">Une pédagogie issue de 16 années de danse, de Kourou à l'École Nationale de Danse de Marseille : technique solide, écoute de la musique et plaisir d'être en scène.</p>
+  <h2>Nos cours, une même exigence</h2>
+  <p class="lead" style="margin-top:16px">Une pédagogie issue de toute une vie de danse, de Kourou à l'École Nationale de Danse de Marseille : technique solide, écoute de la musique et plaisir d'être en scène.</p>
   <div class="disc" id="disc"></div>
-  <p class="swipe">Faites glisser pour voir les trois cours →</p>
-  <div class="levels" aria-label="Niveaux"><span>Éveil 4 à 6 ans</span><span>Enfants 7 à 11 ans</span><span>Ados 12 à 17 ans</span><span>Adultes</span><span>Débutant à avancé</span></div>
+  <p class="swipe">Faites glisser pour voir tous les cours →</p>
+  <div class="levels" aria-label="Niveaux"><span>Éveil 3 à 6 ans</span><span>Enfants 7 à 11 ans</span><span>Ados 12 à 17 ans</span><span>Adultes</span><span>Débutant à avancé</span></div>
 </div></section>
 
 <style>
@@ -156,8 +157,8 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
   <div>
     <div class="kick">La fondatrice</div>
     <h2>Grazielle Silva Franca</h2>
-    <p class="lead" style="margin-top:18px">Née à Kourou, Grazielle danse depuis l'âge de 3 ans. Formée dix ans à Cubason à Kourou, puis à l'ADACLAM à Cayenne, elle est aujourd'hui en formation à l'École Nationale de Danse de Marseille.</p>
-    <p class="lead">Avec l'Académie, elle transmet à Marseille ce que la danse lui a appris, avec la même exigence et la même énergie qui l'ont menée jusqu'au podium européen.</p>
+    <p class="lead" style="margin-top:18px">Née à Kourou, Grazielle danse depuis l'âge de 3 ans. Formée dix ans à Cubason à Kourou, puis huit ans à l'ADACLAM à Cayenne, elle est aujourd'hui en formation à l'École Nationale de Danse de Marseille.</p>
+    <p class="lead">Avec l'Académie, elle transmet avec amour ce que la danse lui a appris, avec la même énergie et la même exigence qui l'ont menée jusqu'au podium européen.</p>
     <ul class="prix">
       <li><b>2026</b><span>Vice-championne d'Europe de danse classique, Madrid, catégorie Supérieur 1. Première Guyanaise sur ce podium.</span></li>
       <li><b>2026</b><span>Prix de la Meilleure Prestation au concours national.</span></li>
@@ -180,7 +181,7 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
   <h2>Le week-end, l'après-midi</h2>
   <p class="lead" style="margin-top:16px">Des cours d'une heure à une heure trente, pour concilier danse, école et vie de famille.</p>
   <div class="days" id="days"></div>
-  <p class="note">Planning indicatif, ajusté selon les inscriptions. Les horaires définitifs sont confirmés à chaque élève.</p>
+  <p class="note">Planning indicatif, ajusté selon les inscriptions. Horaires de la préparation physique et du classique adultes (bientôt) communiqués à l'inscription. Le premier cours d'essai est gratuit.</p>
 </div></section>
 
 <style>
@@ -265,14 +266,16 @@ footer .lk{width:110px}footer .fn{font:700 18px/1.15 Montserrat,sans-serif;text-
 {
 
 const DISC=[
- {n:'Classique',img:'scene-classique',t:"La base de tout : placement, pointes de pied, port de bras, barre puis milieu. Rigueur et élégance, dès l'éveil."},
+ {n:'Classique',img:'scene-classique',t:"La base de tout : placement, pointes de pied, port de bras, barre puis milieu. Rigueur et élégance, dès 3 ans. Cours adultes bientôt."},
  {n:'Contemporain',img:'fente-blanc',t:"Le poids du corps, le sol, la respiration. Un espace pour explorer, improviser et trouver sa propre façon de bouger."},
- {n:'Modern jazz',img:'scene-rouge',t:"Technique Horton, énergie et musicalité. Des chorégraphies dynamiques pour gagner en force et en présence scénique."}];
+ {n:'Modern jazz',img:'scene-rouge',t:"Technique Horton, énergie et musicalité. Des chorégraphies dynamiques pour gagner en force et en présence scénique."},
+ {n:'Préparation physique',img:'saut-blanc',t:"Tous niveaux. Renforcement, gainage et étirements pour être en forme et gagner en souplesse, que vous dansiez ou non."}];
 const DAYS=[
- {d:'Samedi',h:'14h00 à 18h00',s:[['14h00','Éveil à la danse','4 à 6 ans · 1 h'],['15h00','Classique enfants','7 à 11 ans · 1 h 30'],['16h30','Modern jazz ados','12 à 17 ans · 1 h 30']]},
- {d:'Dimanche',h:'14h00 à 18h00',s:[['14h00','Classique ados et adultes','Tous niveaux · 1 h 30'],['15h30','Contemporain','Dès 12 ans · 1 h 30'],['17h00','Modern jazz adultes','Débutants bienvenus · 1 h']]}];
+ {d:'Samedi',h:'14h00 à 18h00',s:[['14h00','Éveil à la danse','3 à 6 ans · 1 h'],['15h00','Classique enfants','7 à 11 ans · 1 h 30'],['16h30','Modern jazz ados','12 à 17 ans · 1 h 30']]},
+ {d:'Dimanche',h:'14h00 à 18h00',s:[['14h00','Classique ados','12 à 17 ans · 1 h 30'],['15h30','Contemporain','Dès 12 ans · 1 h 30'],['17h00','Modern jazz adultes','Débutants bienvenus · 1 h']]}];
 const PLANS=[
- {n:"1 cours à l'unité",p:'15 €',u:'',t:"Pour essayer ou venir quand vous le pouvez."},
+ {n:"Cours d'essai",p:'Gratuit',u:'',t:"Venez découvrir l'Académie et le cours de votre choix, sans engagement."},
+ {n:"1 cours à l'unité",p:'15 €',u:'',t:"Pour venir quand vous le pouvez."},
  {n:'1 cours par semaine',p:'45 €',u:'/mois',t:"Le rythme idéal pour débuter et progresser régulièrement."},
  {n:'2 cours par semaine',p:'75 €',u:'/mois',t:"Samedi et dimanche, pour avancer vite et combiner deux styles.",star:1},
  {n:'3 cours par semaine',p:'100 €',u:'/mois',t:"Pour les passionnés qui visent la scène et les concours."}];

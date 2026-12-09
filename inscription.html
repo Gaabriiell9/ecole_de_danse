@@ -69,7 +69,7 @@ textarea{min-height:110px;resize:vertical}
 .req{color:var(--acc)}.two{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .parent{background:light-dark(#f8eef0,#2e0d17);border-radius:16px;padding:16px 16px 2px;margin-bottom:18px}.parent p{margin:0 0 12px;font-size:14px;color:var(--soft)}
 .choices{display:grid;gap:10px;margin:8px 0 20px}
-.choices.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choices.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.choices.c2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.c2 .ch span{justify-content:center;text-align:center;padding:10px 8px;font-size:15px}
 .ch{position:relative;display:block}.ch input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .ch span{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;transition:.2s;font-weight:500}
 .c3 .ch span{justify-content:center;text-align:center;padding:10px 6px;font-size:clamp(13px,3.6vw,15px);white-space:nowrap}
@@ -103,7 +103,7 @@ textarea{min-height:110px;resize:vertical}
 
   <section class="step" data-t="Le cours">
     <div class="gl">Discipline(s) <span class="req">*</span></div>
-    <div class="choices c3" id="disc"></div>
+    <div class="choices c2" id="disc"></div>
     <div class="gl">Formule <span class="req">*</span></div>
     <div class="choices" id="form"></div>
     <div class="gl">Niveau</div>
@@ -148,11 +148,11 @@ textarea{min-height:110px;resize:vertical}
 const SB_URL='https://yvtosdwpkxuawpayzvpg.supabase.co';
 const SB_KEY='sb_publishable_-de9BpWefnR8ErOmDfs3BQ_61XEjr7R';
 const KEY='inscription-grace';
-const FORMULES=[["1 cours à l'unité",'15 €'],['1 cours par semaine','45 €/mois'],['2 cours par semaine','75 €/mois'],['3 cours par semaine','100 €/mois']];
+const FORMULES=[["Cours d'essai",'gratuit'],["1 cours à l'unité",'15 €'],['1 cours par semaine','45 €/mois'],['2 cours par semaine','75 €/mois'],['3 cours par semaine','100 €/mois']];
 const $=s=>document.querySelector(s),f=$('#f'),steps=[...f.querySelectorAll('.step')];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-$('#disc').innerHTML=['Classique','Contemporain','Modern jazz'].map(n=>`<label class="ch"><input type="checkbox" name="disciplines" value="${n}"><span>${n}</span></label>`).join('');
+$('#disc').innerHTML=['Classique','Contemporain','Modern jazz','Préparation physique'].map(n=>`<label class="ch"><input type="checkbox" name="disciplines" value="${n}"><span>${n}</span></label>`).join('');
 $('#form').innerHTML=FORMULES.map(([n,p])=>`<label class="ch"><input type="radio" name="formule" value="${n} (${p})" required><span>${n}<small>${p}</small></span></label>`).join('');
 $('#niv').innerHTML=['Débutant','Intermédiaire','Avancé'].map((n,i)=>`<label class="ch"><input type="radio" name="niveau" value="${n}"${i?'':' checked'}><span>${n}</span></label>`).join('');
 
