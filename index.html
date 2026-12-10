@@ -260,6 +260,29 @@ footer .lk{width:110px}footer .fn{font:700 18px/1.15 Montserrat,sans-serif;text-
   </div>
   <div class="copy">© <span id="y"></span> L'Académie de Danse Grâce · Site réalisé par <a href="https://gf-web.fr">GF Web</a></div>
 </footer>
+<style>
+/* Ordinateur uniquement : moins de bordeaux, le cramoisi reste pour les accents */
+@media(min-width:1100px){.disc{grid-template-columns:repeat(4,minmax(0,1fr))!important}.plans{grid-template-columns:repeat(5,minmax(0,1fr))}.plan{padding:24px 18px}.price{font-size:38px}}
+@media(min-width:901px){
+.hero{background:#100b0d}
+.hero::before{background:linear-gradient(90deg,#100b0d 0%,rgba(16,11,13,.93) 40%,rgba(16,11,13,.35) 58%,rgba(16,11,13,0) 78%)}
+.hero .shade{background:linear-gradient(0deg,#100b0d 0%,#100b0d 36%,rgba(16,11,13,.9) 48%,rgba(16,11,13,0) 62%)}
+.hero p{color:#e9e2e4}.chips{color:#d9cfd2}
+.founder{background:var(--alt);color:var(--ink)}
+.founder .kick{color:var(--acc)}.founder .lead{color:var(--soft)}
+.founder .bgmark{filter:brightness(0);opacity:.04}
+.founder .prix li{border-top-color:var(--line)}.founder .prix b{color:var(--crim)}
+.ph2 .bigname{-webkit-text-stroke:1.5px rgba(163,38,74,.28)}
+.ph2 .cut{filter:drop-shadow(0 16px 26px rgba(58,12,25,.18))}
+.ph2 .pill,.ph2 .badge{box-shadow:0 12px 28px rgba(58,12,25,.14)}
+.disc{grid-template-columns:repeat(2,minmax(0,1fr))}#planning{background:var(--bg)!important}#tarifs{background:var(--alt)}#galerie{background:var(--bg)!important}
+.insc{background:var(--alt);color:var(--ink)}
+.insc .kick{color:var(--acc)}.insc .lead{color:var(--soft)}
+.steps li{background:var(--card);border-color:var(--line)}.steps b{color:var(--ink)}.steps span{color:var(--soft)}
+.steps li::before{background:var(--crim);color:#fff}
+.insc .btn{background:linear-gradient(135deg,var(--crim2),var(--crim) 55%,var(--wine));color:#fff}
+}
+</style>
 <a class="btn mcta" id="mcta" href="inscription.html">S'inscrire aux cours</a>
 
 <script>
