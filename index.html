@@ -25,7 +25,7 @@
    PICTURE: Grazielle en grand jeté sur fond bordeaux, le logo blanc en majesté, un ruban cramoisi qui ondule.
    COLOUR+TYPE: blanc dominant, bordeaux #5c1428 en support, cramoisi #a3264a en accent ; Montserrat comme le logo.
    LAYOUT: mobile d'abord, une colonne calme, bouton S'inscrire toujours à portée de pouce. */
-:root{color-scheme:light dark;--crim:#a3264a;--crim2:#c33a5d;--wine:#5c1428;--deep:#3a0c19;
+:root{color-scheme:light;--crim:#a3264a;--crim2:#c33a5d;--wine:#5c1428;--deep:#3a0c19;
 --bg:light-dark(#ffffff,#1c070d);--alt:light-dark(#f8f1f3,#2a0b14);--card:light-dark(#fff,#2e0d17);--ink:light-dark(#2a0a13,#f7e9ed);--soft:light-dark(#6d4a54,#cfb0b9);--line:light-dark(#efdfe3,#4a1a27);--acc:light-dark(#a3264a,#f08aa5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -56,10 +56,10 @@ img{display:block;max-width:100%}.band{padding:clamp(56px,8vw,110px) max(5vw,20p
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,20px);padding-top:max(10px,env(safe-area-inset-top));color:#fff;transition:background .3s,box-shadow .3s,color .3s}
 .top.solid{background:rgba(255,255,255,.97);color:var(--wine);box-shadow:0 1px 0 #efdfe3}
 :root[data-theme=dark] .top.solid{background:rgba(28,7,13,.97);color:#f7e9ed;box-shadow:0 1px 0 #4a1a27}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top.solid{background:rgba(28,7,13,.97);color:#f7e9ed;box-shadow:0 1px 0 #4a1a27}}
+
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}.brand img{width:52px;height:auto}
 .brand .w{display:none}.top:not(.solid) .brand .w,.top.solid .brand .c{display:block}.top:not(.solid) .brand .c,.top.solid .brand .w{display:none}
-:root[data-theme=dark] .top.solid .brand .w{display:block}:root[data-theme=dark] .top.solid .brand .c{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top.solid .brand .w{display:block}:root:not([data-theme=light]) .top.solid .brand .c{display:none}}
+:root[data-theme=dark] .top.solid .brand .w{display:block}:root[data-theme=dark] .top.solid .brand .c{display:none}
 .brand span{font:600 13px/1.25 Montserrat,sans-serif;text-transform:uppercase}
 .nav{display:flex;gap:26px;align-items:center}.nav a{text-decoration:none;font-size:14px;font-weight:500}
 .nav .btn{min-height:44px;padding:0 22px;color:#fff}
@@ -245,7 +245,7 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff8fa3}
 
 <style>
 footer{background:#fff;color:var(--soft);padding:56px max(5vw,20px) calc(110px + env(safe-area-inset-bottom));font-size:15px;border-top:1px solid var(--line)}
-:root[data-theme=dark] footer{background:var(--bg)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer{background:var(--bg)}}
+:root[data-theme=dark] footer{background:var(--bg)}
 footer .wrap{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start}
 footer .lk{width:110px}footer .fn{font:700 18px/1.15 Montserrat,sans-serif;text-transform:uppercase;color:var(--wine);margin-top:10px}:root[data-theme=dark] footer .fn{color:#f7e9ed}footer h3{color:var(--ink);font-size:16px;margin-bottom:10px}footer a{text-decoration:none;color:var(--acc);font-weight:500}footer p{margin:0 0 6px}
 .copy{max-width:1180px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
