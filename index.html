@@ -100,6 +100,7 @@ body.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}body
   <div class="shade" aria-hidden="true"></div>
   <span class="bigword" aria-hidden="true">GRÂCE</span>
   <img class="photo2" src="img/hero-pc.webp" alt="" aria-hidden="true">
+  <img class="photo3" src="img/hero-m.webp" alt="" aria-hidden="true">
   <div class="hero-in">
     <img class="logo" src="img/mark-blanc.png" alt="Logo de L'Académie de Danse Grâce">
     <span class="tag m">Inscriptions ouvertes · Marseille</span>
@@ -341,5 +342,17 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='A
 
 }
 </script>
+<style>
+.hero .photo3{display:none}
+@media(max-width:600px){
+.hero{background:#0b0809!important;min-height:max(100svh,720px)}
+.hero .photo,.hero .shade{display:none!important}
+.hero .photo3{display:block;position:absolute;left:50%;top:-19%;width:185%;height:auto;max-width:none;transform:translateX(-47%);z-index:-2;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(180deg,#000 41%,transparent 52%);mask-image:linear-gradient(180deg,#000 41%,transparent 52%)}
+.hero .bigword{display:block;position:absolute;left:50%;top:30%;transform:translateX(-50%);z-index:-3;font:800 31vw/.8 Montserrat,sans-serif;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(195,58,93,.6);white-space:nowrap;pointer-events:none}
+.hero::before{background:linear-gradient(180deg,rgba(11,8,9,.5) 0%,rgba(11,8,9,0) 14%,rgba(11,8,9,0) 40%,rgba(11,8,9,.92) 54%,#0b0809 62%)!important;z-index:-1}
+.hero .tag{background:rgba(195,58,93,.22)!important;color:#fff}
+.hero .facts{border-top-color:rgba(195,58,93,.35)!important}
+}
+</style>
 </body>
 </html>
